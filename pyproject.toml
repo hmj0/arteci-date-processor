@@ -1,0 +1,16 @@
+[project]
+name = "dateparser"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "boto3>=1.43.26",
+    "fastapi[standard]>=0.136.3",
+    "minio>=7.2.20",
+    "opentelemetry-api>=1.42.1",
+    "opentelemetry-exporter-otlp>=1.42.1",
+    "opentelemetry-instrumentation-fastapi>=0.63b1",
+    "opentelemetry-sdk>=1.42.1",
+    "polars>=1.41.2",
+]
