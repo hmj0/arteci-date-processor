@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: arteci-api
+  namespace: arteci
+  labels:
+    app: arteci-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: arteci-api
+  template:
+    metadata:
+      labels:
+        app: arteci-api
+    spec:
+      containers:
+        - name: api
+          image: hmj01/arteci-date-processor:latest
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: arteci-config
+            - secretRef:
+                name: arteci-secrets
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "250m"
+            limits:
+              memory: "1Gi"
+              cpu: "2"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
